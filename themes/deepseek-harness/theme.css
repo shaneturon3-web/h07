@@ -1,0 +1,286 @@
+/* ==========================================================================
+   DeepSeek Harness — theme.css (Cara 2, DSH)
+   --------------------------------------------------------------------------
+   ThemePackage h07: themes/deepseek-harness/
+   Fuente única del tema: theme.json en este mismo directorio.
+   Esta hoja es la cara CSS de ese theme.json: cada campo declarado en
+   theme.json tiene aquí al menos una regla que lo consume (ver THEME.md,
+   tabla de cobertura).
+   Contrato de selectores: selectores estructurales (header, aside, main)
+   y [data-panel="<id>"]. El binding fino a las clases reales de la UI
+   se verifica en la medición de navegador (pendiente); la hoja no
+   inventa clases de la app.
+   Carga: esta hoja es la stylesheet activa cuando deepseek-harness es
+   el tema seleccionado. No se aplica a ningún otro tema.
+   ========================================================================== */
+
+/* --- Fuente DSH medida (theme.json: dsh.measured) ------------------------ */
+:root {
+  --dsw-body-bg: #151517;
+  --dsw-sidebar-bg: #1b1b1c;
+  --dsw-composer-bg: #2c2c2e;
+  --dsw-accent: #5298d8;
+  --dsw-accent-dark: #284b92;
+  --dsw-text: #f9fafb;
+  --dsw-sidebar-w: 280px;
+  --dsw-header-h: 40px;
+  --dsw-composer-w: 770px;
+  --dsw-composer-h: 52px;
+  --dsw-radius-lg: 16px;
+  --dsw-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* --- Config consultable (theme.json: config, plugin ui-theme DSH) ----- */
+  --font-size: 14px;          /* config.fontSize */
+  --code-font-size: 13px;     /* config.codeFontSize */
+  --terminal-font-size: 13px; /* config.terminalFontSize */
+
+  /* --- Tokens h07 (theme.json: tokens). Los derivados de DSH apuntan
+         a la fuente medida; el resto es derivado documentado o color
+         compartido del sistema h07 (ver THEME.md). ----------------------- */
+  --bg: var(--dsw-body-bg);
+  --surface: var(--dsw-sidebar-bg);
+  --surface-2: var(--dsw-composer-bg);
+  --surface-cta: var(--dsw-accent-dark);
+  --text: var(--dsw-text);
+  --accent: var(--dsw-accent);
+  --accent-border: var(--dsw-accent-dark);
+  --accent-ink: var(--dsw-text);
+  --border: #262629;
+  --border-2: #333338;
+  --grid-faint: #202022;
+  --text-muted: #9c9ca3;
+  --text-tagline: #6f6f76;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --font-sans: var(--dsw-font-family);
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --radius-card: var(--dsw-radius-lg);
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+  --radius-sm: 2px;
+  --header-h: var(--dsw-header-h);
+  --sidebar-w: var(--dsw-sidebar-w);
+  --sidebar-w-collapsed: 64px;
+  --container: var(--dsw-composer-w);
+  --content-max: var(--dsw-composer-w);
+  --composer-h: var(--dsw-composer-h);
+  --btn-h: 40px;
+  --card-pad: 28px;
+  --density-gap: 14px;
+  --density-pad: 14px;
+  --space-section: 48px;
+
+  /* config.preference = dark */
+  color-scheme: dark;
+}
+
+/* --- Base: fondo, texto, tipografía (bg, text, font-sans, fontSize) ----- */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size);
+}
+
+/* --- Header 40px (layout: header-h; tokens: surface, border, text) ------ */
+header {
+  height: var(--header-h);
+  min-height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* --- Sidebar 280px (layout: nav=sidebar, sidebarWidth; surface, border) */
+aside {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  color: var(--text);
+}
+aside nav {
+  color: var(--text-muted);
+}
+/* sidebar colapsada (layout: sidebarCollapsible; --sidebar-w-collapsed) --- */
+aside[data-collapsed="true"] {
+  width: var(--sidebar-w-collapsed);
+  min-width: var(--sidebar-w-collapsed);
+}
+/* sidebar abierta por defecto (layout: sidebarDefault=open) -------------- */
+aside[data-default="open"] {
+  width: var(--sidebar-w);
+}
+
+/* --- Contenido centrado 770px (layout: container, content-max) ---------- */
+main {
+  max-width: var(--container);
+  margin-inline: auto;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* --- Composer centrado, abajo, 770x52 (layout: composer=bottom,
+       composerWidth=centered; geometry: composerWPx, composerHPx) -------- */
+.composer,
+[data-composer] {
+  position: sticky;
+  bottom: 0;
+  max-width: var(--content-max);
+  min-height: var(--composer-h);
+  margin-inline: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  color: var(--text);
+}
+.composer textarea,
+.composer input,
+[data-composer] textarea,
+[data-composer] input {
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size);
+}
+
+/* --- Botones (btn-h, radius-btn, accent, accent-ink, accent-border) ----- */
+button {
+  min-height: var(--btn-h);
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--accent-border);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-sans);
+  font-size: var(--font-size);
+}
+
+/* --- Tarjetas (card-pad, radius-card, surface, border, grid-faint) ------ */
+.card,
+[data-card] {
+  padding: var(--card-pad);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.card + .card,
+[data-card] + [data-card] {
+  border-top: 1px solid var(--grid-faint);
+}
+
+/* --- Densidad cómoda (layout: density=comfortable; density-gap/pad) ----- */
+.density-comfortable,
+[data-density="comfortable"] {
+  gap: var(--density-gap);
+  padding: var(--density-pad);
+}
+
+/* --- Secciones (space-section) ------------------------------------------ */
+section {
+  margin-block: var(--space-section);
+}
+
+/* --- Radios pequeños y píldoras (radius-sm, radius-pill) ---------------- */
+.tag,
+[data-tag] {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-2);
+  color: var(--text-muted);
+}
+.pill,
+[data-pill] {
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* --- Texto secundario (text-muted, text-tagline) ------------------------- */
+.muted,
+[data-muted] {
+  color: var(--text-muted);
+}
+.tagline,
+[data-tagline] {
+  color: var(--text-tagline);
+}
+
+/* --- Código y mono (font-mono, codeFontSize) ----------------------------- */
+code,
+pre {
+  font-family: var(--font-mono);
+  font-size: var(--code-font-size);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+/* --- Estados (danger, warn, surface-cta) -------------------------------- */
+.error,
+[data-state="error"] {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.warning,
+[data-state="warning"] {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+.cta,
+[data-cta] {
+  background: var(--surface-cta);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  border-radius: var(--radius-btn);
+  min-height: var(--btn-h);
+}
+
+/* --- Paneles: visibles por defecto (panels.*.visible = true).
+       Cada panel tiene su regla; la UI puede ocultarlos por evento, pero
+       el tema no esconde ninguno. ----------------------------------------- */
+[data-panel="approvals"] {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+[data-panel="capabilities"] {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+[data-panel="memory"] {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+[data-panel="receipts"] {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+[data-panel="sessionList"] {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+[data-panel="terminal"] {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--terminal-font-size); /* config.terminalFontSize */
+}
+[data-panel="workspace"] {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
