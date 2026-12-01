@@ -2,6 +2,7 @@
 # each trusted installation and never promoted as source.
 state/codex-home/
 state/selected-*.json
+.surface-records.json
 # Recovered provider authentication is operational state, never source.
 state/credentials/
 # Package runtimes are recreated from their committed package locks.

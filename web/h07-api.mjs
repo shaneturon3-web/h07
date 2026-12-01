@@ -10,7 +10,7 @@ import { discoverThemes, themeView, validateTheme, writeTheme, removeTheme, read
 import { discoverSurfaces, surfaceView, selectSurface } from "../core/surfaces.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const dist = process.env.H07_UI_DIST || path.join(root, "ui", "muse-h07-v0.2.0");
+const dist = process.env.H07_UI_DIST || (process.env.H07_SURFACE === "opencode" ? path.join(root, "ui", "opencode-surface") : path.join(root, "ui", "muse-h07-v0.2.0"));
 const port = Number(process.env.H07_API_PORT || 8765);
 const bridgePath = path.join(root, "codex", "bin", "h07-bridge.mjs");
 const bridge = spawn(process.execPath, [bridgePath], { cwd: root, env: process.env, stdio: ["pipe", "pipe", "inherit"] });
@@ -19,6 +19,10 @@ const pending = new Map();
 const sessionThreads = new Map();
 const threadSessions = new Map();
 const subscribers = new Map();
+const surfaceRecordsFile = path.join(root, ".surface-records.json");
+function readSurfaceRecords() { try { return JSON.parse(fs.readFileSync(surfaceRecordsFile, "utf8")); } catch { return {}; } }
+function writeSurfaceRecords(value) { fs.writeFileSync(surfaceRecordsFile, `${JSON.stringify(value, null, 2)}\n`, { mode: 0o600 }); }
+function surfaceRecordId() { return `rec_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`; }
 let rpcId = 1;
 let initialized = false;
 
@@ -168,6 +172,25 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "OPTIONS") { res.writeHead(204, { "access-control-allow-origin": "*", "access-control-allow-methods": "GET,POST,DELETE,OPTIONS", "access-control-allow-headers": "content-type" }); res.end(); return; }
   try {
     if (req.method === "GET" && url.pathname === "/health") { json(res, { contract: "h07.health.v1", status: "ok", version: "h07", root, sessions: listSessions(root).length }); return; }
+    if (req.method === "GET" && url.pathname === "/api/umh/runtime") {
+      json(res, { contract: "h07.surface-runtime.v1", market: { health: { available: 1, total: 1 }, memory: { providers: ["h07"] }, capabilities: [] }, models: { status: "available", models: listCodexModels().map((model) => ({ id: model.id, provider: model.providerId, name: model.name, availability: "available" })) }, agents: { agents: [{ id: "codex-integrated", name: "Codex integrated" }] }, tools: { tools: [] }, plugins: { plugins: [] } }); return;
+    }
+    if (req.method === "GET" && url.pathname === "/api/umh/market") { json(res, { contract: "h07.surface-market.v1", status: "available", owner: "h07", kernel: "h07" }); return; }
+    if (req.method === "POST" && url.pathname === "/api/umh/run") {
+      const body = await readBody(req); const text = String(body.task || "").trim();
+      if (!text) return error(res, 400, "task required", "invalid_task");
+      const session = createSession(root, { title: text.slice(0, 60), project: root });
+      const threadId = await ensureThread(session.id, body.model); await sendBridge("turn/start", { threadId, input: [{ type: "text", text }] });
+      json(res, { status: "dispatched", provider: "codex-integrated", model: resolveModel(body.model), sessionId: session.id, text: "h07 recibió la tarea y la envió al kernel Codex integrado." }); return;
+    }
+    if (req.method === "POST" && url.pathname === "/actions") {
+      const body = await readBody(req); const store = readSurfaceRecords(); const action = body.action; const args = body.args || {};
+      if (action === "records.list") return json(res, { data: { records: store[args.collection] || [] } });
+      if (action === "records.create") { const row = { id: args.id || surfaceRecordId(), value: args.value, created_at: new Date().toISOString(), updated_at: new Date().toISOString() }; (store[args.collection] ||= []).push(row); writeSurfaceRecords(store); return json(res, { data: row }); }
+      if (action === "records.replace") { const row = (store[args.collection] || []).find((item) => item.id === args.id); if (!row) return error(res, 404, "record not found"); row.value = args.value; row.updated_at = new Date().toISOString(); writeSurfaceRecords(store); return json(res, { data: row }); }
+      if (action === "records.delete") { store[args.collection] = (store[args.collection] || []).filter((item) => item.id !== args.id); writeSurfaceRecords(store); return json(res, { data: { id: args.id } }); }
+      return error(res, 400, `unsupported action: ${action}`, "unsupported_action");
+    }
     if (req.method === "GET" && url.pathname === "/sessions") { json(res, page(listSessions(root))); return; }
     if (req.method === "POST" && url.pathname === "/sessions") { const body = await readBody(req); const session = await createCodexSession(body); json(res, session); return; }
     let match = url.pathname.match(/^\/sessions\/([^/]+)$/);
