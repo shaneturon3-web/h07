@@ -3,6 +3,7 @@
   "kind": "h07-surface-package",
   "surface": "./surface.json",
   "theme": "../../themes/opencode-harness/theme.json",
+  "style": "../../themes/opencode-harness/theme.css",
   "kernel": "h07",
   "adapter": "codex-integrated",
   "entry": "/",

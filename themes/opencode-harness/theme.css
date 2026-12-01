@@ -1,0 +1,22 @@
+:root {
+  color-scheme: dark;
+  --h07-bg: #0b0e14;
+  --h07-surface: #12161f;
+  --h07-surface-2: #181e29;
+  --h07-cta: #101a2e;
+  --h07-accent: #7aa2ff;
+  --h07-border: #242c3d;
+  --h07-border-2: #2c3648;
+  --h07-text: #dbe4ff;
+  --h07-muted: #8b95a8;
+  --h07-font: 'Inter', system-ui, sans-serif;
+  --h07-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+body { margin: 0; background: var(--h07-bg); color: var(--h07-text); font-family: var(--h07-font); }
+button, input, textarea { font: inherit; }
+button { min-height: 48px; border: 1px solid var(--h07-border); border-radius: 8px; background: var(--h07-cta); color: var(--h07-text); }
+button:hover, button:focus-visible { border-color: var(--h07-accent); }
+header, aside, [data-panel], .card { background: var(--h07-surface); border-color: var(--h07-border); }
+aside { width: 280px; }
+code, pre, [data-panel="terminal"] { font-family: var(--h07-mono); background: var(--h07-surface-2); }
+.muted, small { color: var(--h07-muted); }
