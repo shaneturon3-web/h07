@@ -1,0 +1,16 @@
+{
+  "name": "unified-market-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "h07 pre-UI portable runtime with integrated Codex execution and h07-owned capabilities.",
+  "scripts": {
+    "scan": "node bin/umh.mjs scan",
+    "memory": "node bin/umh.mjs memory",
+    "routes": "node bin/umh.mjs routes",
+    "codex-release": "node bin/umh.mjs codex-release",
+    "health": "node bin/umh.mjs health",
+    "capabilities": "node bin/umh.mjs capabilities",
+    "headless": "node headless/run.mjs"
+  }
+}

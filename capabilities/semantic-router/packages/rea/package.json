@@ -1,0 +1,10 @@
+{
+  "name": "h07-rea-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reproducible REA runtime owned by the h07 semantic router.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "rea-agents": "6.9.0"
+  }
+}

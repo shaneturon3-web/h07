@@ -1,0 +1,42 @@
+{
+  "kernel": "local",
+  "routes": [
+    {
+      "id": "h07-local",
+      "kind": "local",
+      "path": ".",
+      "owner": "h07"
+    }
+  ],
+  "remoteRoutes": [],
+  "discoverySources": [],
+  "memory": {
+    "providers": ["cce", "h07"],
+    "cce": {
+      "command": "./capabilities/cce/bin/cce"
+    },
+    "writePolicy": "enabled",
+    "owner": "umh",
+    "root": "state/memory",
+    "canonicalRoot": "state/memory",
+    "writeThrough": true,
+    "providerRoots": {}
+  },
+  "runtime": {
+    "adapters": {
+      "codex-integrated": {
+        "id": "codex-integrated",
+        "command": "./codex/bin/codex",
+        "codexHome": "state/codex-home",
+        "args": ["exec", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--sandbox", "read-only", "--skip-git-repo-check"]
+      }
+    }
+  },
+  "integrations": {
+    "codex": {
+      "mode": "integrated-wrapper",
+      "command": "./codex/bin/codex",
+      "active": true
+    }
+  }
+}

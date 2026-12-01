@@ -1,0 +1,7 @@
+# Local runtime identity and generated Codex state; supplied explicitly to
+# each trusted installation and never promoted as source.
+state/codex-home/
+# Recovered provider authentication is operational state, never source.
+state/credentials/
+# Package runtimes are recreated from their committed package locks.
+**/node_modules/

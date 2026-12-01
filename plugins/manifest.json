@@ -1,0 +1,7 @@
+{
+  "contract": "umh.plugins.v1",
+  "plugins": [
+    { "id": "memory", "version": "1.0.0", "entry": "./memory/index.mjs", "contracts": ["umh.memory.v1"], "optional": true },
+    { "id": "workspace", "version": "1.0.0", "entry": "./workspace/index.mjs", "contracts": ["umh.workspace.v1"], "optional": true }
+  ]
+}
