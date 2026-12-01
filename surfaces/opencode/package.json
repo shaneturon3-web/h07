@@ -1,0 +1,11 @@
+{
+  "id": "opencode",
+  "kind": "h07-surface-package",
+  "surface": "./surface.json",
+  "theme": "../../themes/opencode-harness/theme.json",
+  "kernel": "h07",
+  "adapter": "codex-integrated",
+  "entry": "/",
+  "contracts": ["h07.surfaces.v1", "umh.themes.v1"],
+  "interchangeable": true
+}
