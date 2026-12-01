@@ -8,8 +8,8 @@ import { createSession, appendMessage, appendTimelineEvent } from "../../core/se
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
-const codex = path.join(root, "codex", "bin", "codex");
-const home = path.join(root, "state", "codex-home");
+const codex = process.env.H07_CODEX_BIN || path.join(root, "codex", "bin", "codex");
+const home = process.env.H07_CODEX_HOME || path.join(root, "state", "codex-home");
 const mapDir = path.join(root, ".sessions", "bridges");
 fs.mkdirSync(mapDir, { recursive: true });
 
