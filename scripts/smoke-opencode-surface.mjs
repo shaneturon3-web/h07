@@ -9,4 +9,10 @@ const theme = await (await get("/themes/opencode-harness")).json();
 if (theme.id !== "opencode-harness") throw new Error("theme runtime contract failed");
 const page = await (await get("/")).text();
 if (!page.includes('<div id="root"></div>') || !/assets\/index-[^\"]+\.js/.test(page)) throw new Error("h07 UI shell failed");
-console.log(JSON.stringify({ status: "ok", surface: "opencode-harness", kernel: health.status, theme: theme.id, ui: "shell-loaded" }));
+const surfaces = await (await get("/surfaces")).json();
+if (surfaces.contract !== "h07.surfaces.v1" || surfaces.surfaces.length !== 2) throw new Error("surface inventory contract failed");
+for (const id of ["opencode", "deepseek-harness"]) {
+  const surface = await (await get(`/surfaces/${id}/select`, { method: "POST" })).json();
+  if (surface.id !== id || surface.kernel !== "h07" || surface.selected !== true) throw new Error(`${id} surface selection failed`);
+}
+console.log(JSON.stringify({ status: "ok", surfaces: ["opencode", "deepseek-harness"], kernel: health.status, theme: theme.id, ui: "shell-loaded" }));

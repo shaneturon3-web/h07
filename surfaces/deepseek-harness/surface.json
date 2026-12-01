@@ -1,0 +1,12 @@
+{
+  "id": "deepseek-harness",
+  "name": "DeepSeek Harness",
+  "kind": "h07-surface",
+  "themeId": "deepseek-harness",
+  "kernel": "h07",
+  "adapter": "codex-integrated",
+  "ui": { "entry": "/", "layout": "sidebar-composer-terminal" },
+  "capabilities": ["sessions", "providers", "memory", "receipts", "terminal", "workspace"],
+  "interchangeable": true,
+  "phase": 1
+}

@@ -1,0 +1,12 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "kind": "h07-surface",
+  "themeId": "opencode-harness",
+  "kernel": "h07",
+  "adapter": "codex-integrated",
+  "ui": { "entry": "/", "layout": "sidebar-composer-terminal" },
+  "capabilities": ["sessions", "providers", "memory", "receipts", "terminal", "workspace"],
+  "interchangeable": true,
+  "phase": 1
+}

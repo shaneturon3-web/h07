@@ -7,6 +7,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { listSessions, readSession, createSession, appendMessage, appendTimelineEvent } from "../core/session.mjs";
 import { discoverThemes, themeView, validateTheme, writeTheme, removeTheme, readSelectedTheme, writeSelectedTheme } from "../core/themes.mjs";
+import { discoverSurfaces, surfaceView, selectSurface } from "../core/surfaces.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = process.env.H07_UI_DIST || path.join(root, "ui", "muse-h07-v0.2.0");
@@ -185,6 +186,11 @@ const server = http.createServer(async (req, res) => {
     match = url.pathname.match(/^\/sessions\/([^/]+)\/events$/);
     if (match && req.method === "GET") { const sessionId = decodeURIComponent(match[1]); res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", connection: "keep-alive", "access-control-allow-origin": "*" }); res.write(`data: ${JSON.stringify({ id: `connected-${Date.now()}`, type: "reconnected", sessionId })}\n\n`); const set = subscribers.get(sessionId) || new Set(); set.add(res); subscribers.set(sessionId, set); const timer = setInterval(() => res.write(": keepalive\n\n"), 15000); req.on("close", () => { clearInterval(timer); set.delete(res); if (!set.size) subscribers.delete(sessionId); }); return; }
     if (req.method === "GET" && url.pathname === "/themes") { json(res, themePayload()); return; }
+    if (req.method === "GET" && url.pathname === "/surfaces") { const view = surfaceView(root); json(res, { ...view, items: view.surfaces.map((surface) => ({ ...surface, selected: surface.id === view.active })), total: view.surfaces.length }); return; }
+    match = url.pathname.match(/^\/surfaces\/([^/]+)$/);
+    if (match && req.method === "GET") { const view = surfaceView(root, decodeURIComponent(match[1])); if (!view.selected) return error(res, 404, "surface not found", "surface_not_found"); json(res, view.selected); return; }
+    match = url.pathname.match(/^\/surfaces\/([^/]+)\/select$/);
+    if (match && req.method === "POST") { try { json(res, selectSurface(root, decodeURIComponent(match[1]))); } catch (err) { error(res, 404, err.message, "surface_not_found"); } return; }
     match = url.pathname.match(/^\/themes\/([^/]+)$/);
     if (match && req.method === "GET") { const view = themeView(root, decodeURIComponent(match[1])); if (!view.selected) return error(res, 404, "theme not found", "theme_not_found"); json(res, view.selected); return; }
     if (req.method === "POST" && url.pathname === "/themes/import") { const body = await readBody(req); const validation = validateTheme(body); if (!validation.valid) return error(res, 400, validation.errors.join("; "), "invalid_theme"); writeTheme(root, body); json(res, body, 201); return; }
